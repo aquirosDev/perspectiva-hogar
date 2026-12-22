@@ -51,6 +51,7 @@ Fuera de alcance: salud, vivienda, otros países, conexiones bancarias, consejos
 | `src/simulacion.py` | Fórmula del presupuesto. |
 | `scripts/entrenar.py` | Lee el Excel, evalúa, escoge el método y escribe `data/` y `models/`. |
 | `data/pronosticos/AAAA-MM.json` | Pronóstico de cada mes, guardado antes del dato real. |
+| `notebooks/exploracion.ipynb` | Exploración de los datos. No entrena ni modifica archivos. |
 | `tests/` | 21 pruebas de datos, modelo, presupuesto y página. |
 
 `cba_mensual.csv` usa las columnas `mes` y `costo_crc`. Los archivos de `proposals/` usan otros nombres y no son intercambiables.
@@ -112,7 +113,10 @@ Falta:
 - [ ] Grabar el video, máximo 4 minutos.
 
 ### 4. Aplicación
-- [ ] Crear `notebooks/exploracion.ipynb` con conclusiones del equipo. El documento lo promete y todavía no existe.
+- [x] Crear `notebooks/exploracion.ipynb`, con datos, gráficos y observaciones.
+- [ ] Escribir en su sección 9 las conclusiones del equipo.
+- [ ] Quitar del Word la frase «También falta crear el notebook de exploración» y actualizar su copia en `docs/entregables/`.
+- [ ] Evaluar una variante con el mes del año como variable. Diciembre subió en 14 de 15 años, 1,57 % en promedio, y el pronóstico actual prevé 0,31 %. Juzgarla solo con meses aún no publicados.
 - [ ] Probar en Windows y en un teléfono real.
 - [ ] Pedir a alguien ajeno al equipo que diga, en 30 segundos, cuánto costará la canasta y qué tan segura es la cifra.
 - [ ] Decidir un máximo para el simulador; hoy acepta cualquier monto.
