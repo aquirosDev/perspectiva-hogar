@@ -25,13 +25,13 @@ Fuera de alcance: salud, vivienda, otros países, conexiones bancarias, consejos
 | --- | --- | --- |
 | App original del equipo | rama `main` | Datos a octubre. Indicadores, histórico, simulador y evaluación. |
 | Propuesta hecha con Claude | `proposals/`, rama `proposals` | Datos a noviembre. Respuesta en una frase, grupos de alimentos y comprobaciones. Sin Ridge ni simulador. Solo referencia. |
-| **App integrada** | raíz, rama `integracion` | Une lo mejor de ambas. **Es la base para seguir.** Pendiente de revisión del equipo, commit y fusión. |
+| **App integrada** | raíz, rama `integracion` | Une lo mejor de ambas. **Es la base para seguir.** Publicada en GitHub; el pull request #1 hacia `main` espera la revisión del equipo. |
 
 ### Qué se tomó de cada una
 
 - **De la app del equipo:** estructura, estilo, indicadores, filtro de período, simulador, tabla de evaluación, Ridge y la guía de ejecución.
 - **De la propuesta:** frase principal con rango, grupos de alimentos, Excel original, datos de noviembre, comprobación de archivos y diseño del Ridge de variación.
-- **Nuevo:** archivo de pronósticos, `modelo.joblib` y pruebas automáticas.
+- **Nuevo:** archivo de pronósticos, `modelo.joblib`, pruebas automáticas, y período de prueba y versión del modelo en `resultados.json`.
 
 ### Corregido en la integración
 
@@ -89,22 +89,30 @@ Error promedio (MAE) en colones por persona:
 ### 1. Decisiones del equipo
 - [ ] Confirmar con el tutor el uso de IA y cómo declararlo.
 - [ ] Confirmar con el tutor los 17 grupos de alimentos: la propuesta habla de una única serie. Si no los acepta, se quita solo esa sección de la página.
-- [ ] Revisar la rama `integracion` y aceptar o no el método escogido.
+- [ ] Revisar el pull request #1, ejecutar la app y aceptar o no el método escogido. Después, fusionar.
 
 ### 2. Antes de que el INEC publique diciembre (previsiblemente en enero)
-- [ ] Hacer commit de `data/pronosticos/2026-12.json`. La fecha del commit prueba que el pronóstico es anterior al dato.
-**Listo cuando:** está en GitHub.
+- [x] `data/pronosticos/2026-12.json` está en GitHub desde el 21 de diciembre de 2026 (commit `1b33868`), antes del dato real.
 
-### 3. Entrega 2 (`docs/entregables/`)
-- [ ] La portada dice «PRIMERA ENTREGA DEL TFM».
-- [ ] Añadir las **pruebas realizadas**, que el cronograma pide. Hoy solo describe comprobaciones futuras.
-- [ ] Actualizar datos a noviembre, los tres métodos y los grupos de alimentos.
-- [ ] Rehacer las figuras 4 a 6 y sus textos: muestran octubre y un simulador sin cambio.
-- [ ] Corregir lo que no coincide con el código: la página lee resultados ya calculados y no carga `modelo.joblib`.
-- [ ] Exportar a PDF y grabar el video, máximo 4 minutos.
+### 3. Entrega 2
+El documento vigente es el Word compartido en línea del equipo. La copia de `docs/entregables/` es anterior. No publicar aquí el enlace: permite editar.
+
+Propuesto en el Word como control de cambios, pendiente de que el equipo lo acepte o rechace:
+- [x] Portada, numeración y datos a noviembre de 2026.
+- [x] Tres métodos, resultados obtenidos y grupos de alimentos.
+- [x] Costos tecnológicos, pruebas realizadas y uso de IA.
+- [x] Descripción del código igual a la app: la página lee resultados ya calculados.
+- [x] Figuras 4 a 8 con la app actual.
+
+Falta:
+- [ ] Revisar y aceptar o rechazar cada cambio.
+- [ ] Comprobar los seis rangos de Upwork y explicar por qué la tarifa de Python está en el máximo de su rango y la de ML cerca del mínimo.
+- [ ] Restringir el enlace del documento.
+- [ ] Exportar a PDF sin marcas de revisión y añadir la versión final a `docs/entregables/`, sin borrar la anterior.
+- [ ] Grabar el video, máximo 4 minutos.
 
 ### 4. Aplicación
-- [ ] Crear `notebooks/exploracion.ipynb` con conclusiones del equipo. El documento lo promete.
+- [ ] Crear `notebooks/exploracion.ipynb` con conclusiones del equipo. El documento lo promete y todavía no existe.
 - [ ] Probar en Windows y en un teléfono real.
 - [ ] Pedir a alguien ajeno al equipo que diga, en 30 segundos, cuánto costará la canasta y qué tan segura es la cifra.
 - [ ] Decidir un máximo para el simulador; hoy acepta cualquier monto.
@@ -116,7 +124,7 @@ Error promedio (MAE) en colones por persona:
 **Listo cuando:** el enlace abre en un teléfono sin sesión iniciada.
 
 ### 6. Cada mes hasta la defensa
-- [ ] Descargar el nuevo Excel de https://admin.inec.cr/node/58073 en `data/original/`, ejecutar `entrenar.py` y las pruebas. Las pruebas citan 191 meses y el Excel de noviembre: actualizar esos valores.
+- [ ] Descargar el nuevo Excel de https://admin.inec.cr/node/58073 en `data/original/`, ejecutar `entrenar.py` y las pruebas. Si cambian las variables, los métodos o la evaluación, aumentar `MODEL_VERSION`. Las pruebas citan 191 meses y el Excel de noviembre: actualizar esos valores.
 - [ ] Comparar el pronóstico anterior con el dato publicado.
 
 ### 7. Entregas finales
