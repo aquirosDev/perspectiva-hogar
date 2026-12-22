@@ -1,0 +1,10 @@
+{
+  "metodo": "referencia",
+  "fecha_corte": "2026-11-01",
+  "mes_objetivo": "2026-12-01",
+  "prediccion": 55434.05964962148,
+  "mae": 407.6034408423645,
+  "rmse": 524.2616660057495,
+  "evaluacion_desde": "2025-12-01",
+  "evaluacion_hasta": "2026-11-01"
+}
