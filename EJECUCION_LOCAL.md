@@ -3,7 +3,7 @@
 Esta guía sirve para una persona o un agente con acceso a una terminal. Usá Python 3.12 y Git. Si ya tenés el repositorio, abrí una terminal en su raíz y omití la clonación.
 
 ```sh
-git clone --branch codex/prototipo-visual https://github.com/aquirosDev/perspectiva-hogar.git
+git clone --branch main https://github.com/aquirosDev/perspectiva-hogar.git
 cd perspectiva-hogar
 ```
 
