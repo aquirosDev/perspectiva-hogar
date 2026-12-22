@@ -40,3 +40,12 @@ python scripts/entrenar.py /ruta/al/seEconomCBA102026-01.xlsx
 El script prepara la serie y exporta los CSV de histórico y evaluación junto con un JSON con el pronóstico y sus métricas. Streamlit y Plotly presentan esos resultados. Esta primera versión calcula el pronóstico fuera de la aplicación y lee los resultados al abrirla.
 
 La publicación prevista es Streamlit Community Cloud, con `app.py` como archivo de entrada. Hugging Face Spaces con Docker queda como alternativa de despliegue.
+
+## Documentación para el equipo
+
+- [Propuesta del TFM](README_PROPUESTA.md)
+
+- [Resumen del prototipo](docs/RESUMEN_PROTOTIPO.md)
+- [Guía de ejecución local para personas y agentes](EJECUCION_LOCAL.md)
+- [Dataset original del prototipo y procedencia](data/README.md)
+- [Capturas de referencia de la interfaz](docs/capturas/)
