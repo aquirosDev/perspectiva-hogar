@@ -115,7 +115,7 @@ Falta:
 ### 4. Aplicación
 - [x] Crear `notebooks/exploracion.ipynb`, con datos, gráficos y observaciones.
 - [ ] Escribir en su sección 9 las conclusiones del equipo.
-- [ ] Quitar del Word la frase «También falta crear el notebook de exploración» y actualizar su copia en `docs/entregables/`.
+- [ ] Quitar del Word en línea la frase «También falta crear el notebook de exploración». La copia de `docs/entregables/` ya está corregida.
 - [ ] Evaluar una variante con el mes del año como variable. Diciembre subió en 14 de 15 años, 1,57 % en promedio, y el pronóstico actual prevé 0,31 %. Juzgarla solo con meses aún no publicados.
 - [ ] Probar en Windows y en un teléfono real.
 - [ ] Pedir a alguien ajeno al equipo que diga, en 30 segundos, cuánto costará la canasta y qué tan segura es la cifra.
