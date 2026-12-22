@@ -95,20 +95,20 @@ Error promedio (MAE) en colones por persona:
 - [x] `data/pronosticos/2026-12.json` está en GitHub desde el 21 de diciembre de 2026 (commit `1b33868`), antes del dato real.
 
 ### 3. Entrega 2
-El documento vigente es el Word compartido en línea del equipo. La copia de `docs/entregables/` es anterior. No publicar aquí el enlace: permite editar.
+El documento vigente es el Word compartido en línea del equipo. `docs/entregables/Perspectiva_Hogar_Entrega_2_revisada.docx` es una copia de su versión del 21 de diciembre de 2026. `Perspectiva_Hogar_Entrega_2.docx` es la versión anterior y se conserva. No publicar aquí el enlace: permite editar.
 
-Propuesto en el Word como control de cambios, pendiente de que el equipo lo acepte o rechace:
+Corregido y aceptado en el Word:
 - [x] Portada, numeración y datos a noviembre de 2026.
 - [x] Tres métodos, resultados obtenidos y grupos de alimentos.
 - [x] Costos tecnológicos, pruebas realizadas y uso de IA.
 - [x] Descripción del código igual a la app: la página lee resultados ya calculados.
 - [x] Figuras 4 a 8 con la app actual.
+- [x] Formato: sin páginas en blanco ni marcas de revisión. El uso de IA es la sección 6.
 
 Falta:
-- [ ] Revisar y aceptar o rechazar cada cambio.
 - [ ] Comprobar los seis rangos de Upwork y explicar por qué la tarifa de Python está en el máximo de su rango y la de ML cerca del mínimo.
 - [ ] Restringir el enlace del documento.
-- [ ] Exportar a PDF sin marcas de revisión y añadir la versión final a `docs/entregables/`, sin borrar la anterior.
+- [ ] Exportar a PDF y añadirlo a `docs/entregables/`, sin borrar las versiones anteriores. Si el Word cambia antes, actualizar también su copia.
 - [ ] Grabar el video, máximo 4 minutos.
 
 ### 4. Aplicación

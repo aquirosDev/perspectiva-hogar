@@ -61,7 +61,8 @@ La publicación prevista es Streamlit Community Cloud, con `app.py` como archivo
 ## Documentación para el equipo
 
 - [Estado del proyecto y lo que falta, para personas e IA](AGENTS.md)
-- [Entrega 2 en Word con el manual de usuario en el apartado 4](docs/entregables/Perspectiva_Hogar_Entrega_2.docx)
+- [Entrega 2 revisada, en Word, con el manual de usuario en el apartado 5](docs/entregables/Perspectiva_Hogar_Entrega_2_revisada.docx)
+- [Versión anterior de la Entrega 2](docs/entregables/Perspectiva_Hogar_Entrega_2.docx)
 - [Propuesta del TFM](README_PROPUESTA.md)
 - [Resumen del prototipo](docs/RESUMEN_PROTOTIPO.md)
 - [Guía de ejecución local para personas y agentes](EJECUCION_LOCAL.md)
