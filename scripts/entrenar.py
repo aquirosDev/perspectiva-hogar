@@ -3,8 +3,10 @@
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
 
+import joblib
 import pandas as pd
 from openpyxl import load_workbook
 from sklearn.linear_model import Ridge
@@ -13,6 +15,11 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.datos import COLUMNAS, comprobar_grupos  # noqa: E402
+
+VALIDATION_MONTHS, TEST_MONTHS = 24, 12
+ALPHAS = (0.1, 1.0, 10.0, 100.0)
 MONTHS = dict(enumerate(
     "enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre".split(), 1
 ))
@@ -55,56 +62,122 @@ def features(cost):
     })
 
 
-def fit(x, y):
-    return make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(x, y)
-
-
-def generate(cost, output):
-    x = features(cost).dropna()
-    y = cost.loc[x.index]
-    validation_x, test_x = x.iloc[-24:-12], x.iloc[-12:]
-    validation_y, test_y = y.loc[validation_x.index], y.loc[test_x.index]
-
-    model = fit(x.iloc[:-24], y.iloc[:-24])
-    selected = "Ridge" if mean_absolute_error(
-        validation_y, model.predict(validation_x)
-    ) < mean_absolute_error(validation_y, validation_x["mes_anterior"]) else "Último mes"
-
-    model = fit(x.iloc[:-12], y.iloc[:-12])
-    test = pd.DataFrame({
-        "observado": test_y,
-        "ridge": model.predict(test_x),
-        "ultimo_mes": test_x["mes_anterior"],
+def change_features(cost):
+    """Cambios relativos al último costo conocido antes del mes que se predice."""
+    last = cost.shift(1)
+    return pd.DataFrame({
+        "hace_dos_meses": cost.shift(2) / last - 1,
+        "hace_tres_meses": cost.shift(3) / last - 1,
+        "hace_un_ano": cost.shift(12) / last - 1,
+        "media_tres_meses": last.rolling(3).mean() / last - 1,
+        "media_seis_meses": last.rolling(6).mean() / last - 1,
     })
-    metrics = {
-        name: {
-            "mae": mean_absolute_error(test_y, test[column]),
-            "rmse": root_mean_squared_error(test_y, test[column]),
+
+
+def fit(x, y, alpha=1.0):
+    return make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(x, y)
+
+
+def predict(cost, months, method, alpha=1.0):
+    """Predice cada mes entrenando solo con los meses anteriores."""
+    last = cost.shift(1)
+    if method == "Último mes":
+        return last.loc[months]
+    change = method == "Ridge de variación"
+    x = (change_features if change else features)(cost).dropna()
+    y = cost / last - 1 if change else cost
+    values = []
+    for month in months:
+        train = x.index[x.index < month]
+        value = fit(x.loc[train], y.loc[train], alpha).predict(x.loc[[month]])[0]
+        values.append(last[month] * (1 + value) if change else value)
+    return pd.Series(values, index=months)
+
+
+def read_groups(path):
+    """Cuadro 3: costo mensual de cada grupo de alimentos."""
+    sheet = pd.read_excel(path, sheet_name="Cuadro 3", header=None)
+    start = sheet.index[sheet[0] == "CBA y subgrupo de alimentos"][0]
+    short = {name[:3]: number for name, number in MONTH_NUMBERS.items()}
+    columns = {}
+    for column, text in sheet.loc[start].iloc[1:].dropna().items():
+        month, year = str(text).strip().lower().split("-")
+        columns[column] = pd.Timestamp(2000 + int(year), short[month], 1)
+    rows = sheet.loc[start + 1:]
+    rows = rows[rows[1].notna() & (rows[0] != "Canasta Básica Alimentaria")]
+    table = rows.set_index(0)[list(columns)].rename(columns=columns).astype(float).copy()
+    return (table.rename_axis("grupo").reset_index()
+            .melt(id_vars="grupo", var_name="mes", value_name="costo_crc")
+            [["mes", "grupo", "costo_crc"]])
+
+
+def generate(cost, groups, output, models):
+    comprobar_grupos(groups, cost.rename_axis("mes").reset_index())
+    test_months = cost.index[-TEST_MONTHS:]
+    validation_months = cost.index[-TEST_MONTHS - VALIDATION_MONTHS:-TEST_MONTHS]
+
+    def validation_mae(method, alpha=1.0):
+        return mean_absolute_error(
+            cost.loc[validation_months], predict(cost, validation_months, method, alpha)
+        )
+
+    # La penalización y el método se escogen en validación. La prueba solo informa.
+    by_alpha = {alpha: validation_mae("Ridge de variación", alpha) for alpha in ALPHAS}
+    alphas = {method: 1.0 for method in COLUMNAS}
+    alphas["Ridge de variación"] = min(by_alpha, key=by_alpha.get)
+    validation = {method: validation_mae(method, alphas[method]) for method in COLUMNAS}
+    selected = min(validation, key=validation.get)
+
+    test = pd.DataFrame({"observado": cost.loc[test_months]})
+    metrics = {}
+    for method, column in COLUMNAS.items():
+        test[column] = predict(cost, test_months, method, alphas[method])
+        metrics[method] = {
+            "mae": mean_absolute_error(test.observado, test[column]),
+            "rmse": root_mean_squared_error(test.observado, test[column]),
         }
-        for name, column in (("Ridge", "ridge"), ("Último mes", "ultimo_mes"))
-    }
 
     next_month = cost.index[-1] + pd.offsets.MonthBegin()
     extended = cost.reindex(cost.index.append(pd.DatetimeIndex([next_month])))
-    forecast = (
-        fit(x, y).predict(features(extended).loc[[next_month]])[0]
-        if selected == "Ridge" else float(cost.iloc[-1])
-    )
+    forecast = predict(extended, pd.DatetimeIndex([next_month]), selected, alphas[selected]).iloc[0]
     results = {
         "fecha_corte": cost.index[-1].date().isoformat(),
         "mes_objetivo": next_month.date().isoformat(),
         "pronostico_crc": float(forecast),
         "metodo": selected,
+        "alpha": None if selected == "Último mes" else alphas[selected],
+        "validacion_desde": validation_months[0].date().isoformat(),
+        "validacion_hasta": validation_months[-1].date().isoformat(),
+        "mae_validacion": validation,
         "metricas_prueba": metrics,
     }
-    output.mkdir(parents=True, exist_ok=True)
-    cost.to_csv(output / "cba_mensual.csv")
-    test.to_csv(output / "evaluacion.csv")
-    (output / "resultados.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+    archive = output / "pronosticos"
+    for folder in (archive, models):
+        folder.mkdir(parents=True, exist_ok=True)
+    cost.to_csv(output / "cba_mensual.csv", encoding="utf-8")
+    groups.to_csv(output / "grupos_mensual.csv", index=False, date_format="%Y-%m-%d", encoding="utf-8")
+    test.to_csv(output / "evaluacion.csv", encoding="utf-8")
+    text = json.dumps(results, ensure_ascii=False, indent=2) + "\n"
+    (output / "resultados.json").write_text(text, encoding="utf-8")
+    # Un pronóstico archivado no se modifica: después se compara con el dato publicado.
+    saved = archive / f"{next_month:%Y-%m}.json"
+    if not saved.exists():
+        saved.write_text(text, encoding="utf-8")
+
+    change = selected == "Ridge de variación"
+    model = None
+    if selected != "Último mes":
+        x = (change_features if change else features)(cost).dropna()
+        y = (cost / cost.shift(1) - 1 if change else cost).loc[x.index]
+        model = fit(x, y, alphas[selected])
+    joblib.dump({"metodo": selected, "fecha_corte": results["fecha_corte"], "modelo": model},
+                models / "modelo.joblib")
+    return results
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("excel", type=Path, help="Archivo histórico de CBA con el Cuadro 2.")
+    parser.add_argument("excel", type=Path, help="Archivo histórico de CBA con los cuadros 2 y 3.")
     args = parser.parse_args()
-    generate(read_series(args.excel), ROOT / "data")
+    result = generate(read_series(args.excel), read_groups(args.excel), ROOT / "data", ROOT / "models")
+    print(json.dumps(result, ensure_ascii=False, indent=2))

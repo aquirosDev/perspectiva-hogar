@@ -10,7 +10,7 @@ La primera versión utiliza una serie nacional mensual del INEC, expresada en co
 
 ## Planteamiento tecnológico
 
-Python prepara los datos del INEC. Una regresión Ridge se compara con una referencia que repite el último valor observado, mediante MAE y RMSE sobre meses de prueba. Streamlit y Plotly presentan los resultados precalculados. Streamlit Community Cloud es la opción prevista para publicar la app y Hugging Face Spaces con Docker es la alternativa.
+Python prepara los datos del INEC. Dos variantes de regresión Ridge se comparan con una referencia que repite el último valor observado, mediante MAE y RMSE sobre meses de prueba. Streamlit y Plotly presentan los resultados precalculados. Streamlit Community Cloud es la opción prevista para publicar la app y Hugging Face Spaces con Docker es la alternativa.
 
 ## Entregables
 

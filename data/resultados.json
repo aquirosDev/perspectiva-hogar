@@ -1,16 +1,28 @@
 {
-  "fecha_corte": "2026-10-01",
-  "mes_objetivo": "2026-11-01",
-  "pronostico_crc": 55139.02977483435,
-  "metodo": "Último mes",
+  "fecha_corte": "2026-11-01",
+  "mes_objetivo": "2026-12-01",
+  "pronostico_crc": 55605.805690517154,
+  "metodo": "Ridge de variación",
+  "alpha": 0.1,
+  "validacion_desde": "2023-12-01",
+  "validacion_hasta": "2025-11-01",
+  "mae_validacion": {
+    "Ridge": 805.835195949323,
+    "Ridge de variación": 691.132744779588,
+    "Último mes": 747.6159543781532
+  },
   "metricas_prueba": {
     "Ridge": {
-      "mae": 386.54501719996733,
-      "rmse": 512.8804309720457
+      "mae": 400.2500073281608,
+      "rmse": 520.793903195684
+    },
+    "Ridge de variación": {
+      "mae": 478.834634869853,
+      "rmse": 633.0167831848222
     },
     "Último mes": {
-      "mae": 396.0945561809567,
-      "rmse": 519.2772072368764
+      "mae": 407.6034408423645,
+      "rmse": 524.2616660057495
     }
   }
 }
