@@ -1,31 +1,42 @@
 # Perspectiva Hogar
 
-Proyecto de Trabajo Final de Máster para analizar la evolución del costo de la alimentación en Costa Rica y estimar el valor de la Canasta Básica Alimentaria del próximo mes.
+Prototipo de Trabajo Final de Máster para explorar el costo de la Canasta Básica Alimentaria (CBA) de Costa Rica y pronosticar el costo del mes posterior al último dato disponible. La CBA es una referencia mensual por persona. La simulación aplica su variación prevista a un presupuesto de ejemplo con consumo constante.
 
-## La aplicación
+## Plan de la etapa inicial
 
-El prototipo permitirá consultar gráficos históricos, visualizar una predicción mensual y explorar su efecto sobre un presupuesto alimentario de ejemplo. También mostrará el error del modelo frente a una referencia sencilla: mantener el último valor observado.
+1. **Datos.** Usar una sola serie nacional del INEC con fecha de corte visible. La edición de octubre de 2026 tiene 190 meses consecutivos. La serie del archivo por subgrupos coincide en los 186 meses compartidos.
+2. **Pantalla.** Presentar el costo observado y su variación, un gráfico histórico con filtro y una proyección a un mes. Diferenciar visualmente observaciones y pronóstico, con colones por persona como unidad.
+3. **Interacción.** Probar el filtro y el simulador de presupuesto. La comparación de métodos documenta de dónde sale la cifra de la demo.
+4. **Revisión.** El equipo ejecuta la app desde el README, revisa la lectura de la pantalla y decide qué ajustar antes de publicar la demo. El despliegue y las actualizaciones de datos se trabajan después de la revisión visual.
 
-El alcance inicial es una serie mensual nacional y un horizonte de predicción de un mes. Las estimaciones serán orientativas y no representarán el gasto real de cada familia.
+## Ejecutar el prototipo
 
-## Tecnologías previstas
+Con Python 3.12, desde la raíz del repositorio:
 
-- **Python, pandas y openpyxl:** preparación de los datos.
-- **Jupyter Notebook:** exploración y documentación del análisis.
-- **scikit-learn:** entrenamiento de una regresión Ridge y evaluación con MAE y RMSE.
-- **Streamlit y Plotly:** aplicación web y gráficos interactivos.
-- **CSV y joblib:** almacenamiento de datos preparados y del modelo.
-- **Streamlit Community Cloud:** publicación principal.
-- **Hugging Face Spaces con Docker:** alternativa de publicación.
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Datos
+La aplicación abre en el navegador con el histórico interactivo, el pronóstico, una simulación de presupuesto y la comparación de errores en los meses de prueba. Los resultados ya están incluidos en `data/`.
 
-La fuente principal propuesta es la Canasta Básica Alimentaria del INEC de Costa Rica. El IPC alimentario de Infoagro se contempla como referencia complementaria.
+## Datos y evaluación
 
-- [INEC — Costo mensual nacional por subgrupo de alimentos](https://admin.inec.cr/node/46208)
-- [INEC — Series históricas de la Canasta Básica Alimentaria](https://admin.inec.cr/node/58073)
-- [Infoagro — IPC y alimentos y bebidas no alcohólicas](https://moduloestadistico.infoagro.go.cr/reporte/IPC-division)
+La serie nacional de enero de 2011 a octubre de 2026 proviene del **Cuadro 2**, columna **Costo per cápita mensual total**, del [histórico oficial de la CBA del INEC](https://admin.inec.cr/node/58073). El [histórico por subgrupos](https://admin.inec.cr/node/46208) y el [IPC alimentario de Infoagro](https://moduloestadistico.infoagro.go.cr/reporte/IPC-division) quedan como referencias complementarias.
 
-## Estado
+El entrenamiento compara una regresión Ridge con una referencia que repite el último costo observado. Cada predicción a un mes usa únicamente observaciones anteriores al mes que estima. Los 12 meses previos al tramo de prueba se usan para escoger el método por MAE. Los últimos 12 meses se reservan para comparar ambos métodos mediante MAE y RMSE. Para el pronóstico posterior al corte se usa el método escogido y, si es Ridge, se ajusta con todo el histórico disponible.
 
-Proyecto en fase de planteamiento. Este repositorio contiene la descripción inicial; la aplicación, el entrenamiento y las instrucciones de ejecución se incorporarán durante el desarrollo.
+Para regenerar los resultados, usá el Excel de la [edición de octubre de 2026](https://admin.inec.cr/sites/default/files/2026-11/seEconomCBA102026-01.xlsx) y ejecutá:
+
+```sh
+python -m pip install -r requirements-training.txt
+python scripts/entrenar.py /ruta/al/seEconomCBA102026-01.xlsx
+```
+
+## Arquitectura y publicación
+
+El script prepara la serie y exporta los CSV de histórico y evaluación junto con un JSON con el pronóstico y sus métricas. Streamlit y Plotly presentan esos resultados. Esta primera versión calcula el pronóstico fuera de la aplicación y lee los resultados al abrirla.
+
+La publicación prevista es Streamlit Community Cloud, con `app.py` como archivo de entrada. Hugging Face Spaces con Docker queda como alternativa de despliegue.
