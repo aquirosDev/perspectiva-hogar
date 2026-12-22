@@ -1,0 +1,16 @@
+{
+  "fecha_corte": "2026-10-01",
+  "mes_objetivo": "2026-11-01",
+  "pronostico_crc": 55139.02977483435,
+  "metodo": "Último mes",
+  "metricas_prueba": {
+    "Ridge": {
+      "mae": 386.54501719996733,
+      "rmse": 512.8804309720457
+    },
+    "Último mes": {
+      "mae": 396.0945561809567,
+      "rmse": 519.2772072368764
+    }
+  }
+}
