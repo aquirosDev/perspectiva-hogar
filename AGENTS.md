@@ -1,6 +1,6 @@
 # Perspectiva Hogar: estado y plan
 
-Punto de partida para cualquier persona o IA que trabaje en este repositorio. Actualizado el 21 de diciembre de 2026. Al terminar una tarea, actualizá este archivo.
+Punto de partida para cualquier persona o IA que trabaje en este repositorio. Actualizado el 21 de diciembre de 2026. **Las tareas y su estado están en [docs/PLAN_IMPLEMENTACION.xlsx](docs/PLAN_IMPLEMENTACION.xlsx).** Al terminar una, actualizá ese Excel; este archivo explica el contexto y las reglas.
 
 ## Qué construimos
 
@@ -52,6 +52,7 @@ Fuera de alcance: salud, vivienda, otros países, conexiones bancarias, consejos
 | `scripts/entrenar.py` | Lee el Excel, evalúa, escoge el método y escribe `data/` y `models/`. |
 | `data/pronosticos/AAAA-MM.json` | Pronóstico de cada mes, guardado antes del dato real. |
 | `notebooks/exploracion.ipynb` | Exploración de los datos. No entrena ni modifica archivos. |
+| `docs/PLAN_IMPLEMENTACION.xlsx` | Todas las tareas del proyecto y su estado. |
 | `tests/` | 21 pruebas de datos, modelo, presupuesto y página. |
 
 `cba_mensual.csv` usa las columnas `mes` y `costo_crc`. Los archivos de `proposals/` usan otros nombres y no son intercambiables.
@@ -85,57 +86,27 @@ Error promedio (MAE) en colones por persona:
 - **Lectura honesta:** el método escogido ganó en validación y perdió en la prueba. No está demostrado que mejore a la referencia. Es un resultado válido si se explica.
 - La prueba final ya se vio. Cualquier modelo nuevo debe juzgarse con meses que aún no se han publicado, no con esos 12.
 
-## Qué falta, en orden
+## Tareas: qué está hecho y qué falta
 
-### 1. Decisiones del equipo
-- [ ] Confirmar con el tutor el uso de IA y cómo declararlo.
-- [ ] Confirmar con el tutor los 17 grupos de alimentos: la propuesta habla de una única serie. Si no los acepta, se quita solo esa sección de la página.
-- [ ] Revisar el pull request #1, ejecutar la app y aceptar o no el método escogido. Después, fusionar.
+El único lugar para seguir las tareas es [docs/PLAN_IMPLEMENTACION.xlsx](docs/PLAN_IMPLEMENTACION.xlsx). La hoja `Tareas` tiene todos los pasos para construir la app, de principio a fin, con estado, responsable, fecha límite, dependencias, criterio de cierre, archivo y notas. La hoja `Resumen` calcula el avance por fase. No copiar la lista aquí, para que no haya dos versiones.
 
-### 2. Antes de que el INEC publique diciembre (previsiblemente en enero)
-- [x] `data/pronosticos/2026-12.json` está en GitHub desde el 21 de diciembre de 2026 (commit `1b33868`), antes del dato real.
+Para leer las tareas sin terminar desde la terminal, con las dependencias de `requirements-dev.txt`:
 
-### 3. Entrega 2
-El documento vigente es el Word compartido en línea del equipo. `docs/entregables/Perspectiva_Hogar_Entrega_2_revisada.docx` es una copia de su versión del 21 de diciembre de 2026. `Perspectiva_Hogar_Entrega_2.docx` es la versión anterior y se conserva. No publicar aquí el enlace: permite editar.
+```sh
+.venv/bin/python -c "import pandas as pd; t = pd.read_excel('docs/PLAN_IMPLEMENTACION.xlsx', sheet_name='Tareas', dtype=str).dropna(subset=['ID']).fillna(''); print(t[t['Estado'] != 'Hecho'].to_csv(index=False, sep='|'))"
+```
 
-Corregido y aceptado en el Word:
-- [x] Portada, numeración y datos a noviembre de 2026.
-- [x] Tres métodos, resultados obtenidos y grupos de alimentos.
-- [x] Costos tecnológicos, pruebas realizadas y uso de IA.
-- [x] Descripción del código igual a la app: la página lee resultados ya calculados.
-- [x] Figuras 4 a 8 con la app actual.
-- [x] Formato: sin páginas en blanco ni marcas de revisión. El uso de IA es la sección 6.
+Al cambiar una tarea:
 
-Falta:
-- [ ] Comprobar los seis rangos de Upwork y explicar por qué la tarifa de Python está en el máximo de su rango y la de ML cerca del mínimo.
-- [ ] Restringir el enlace del documento.
-- [ ] Exportar a PDF y añadirlo a `docs/entregables/`, sin borrar las versiones anteriores. Si el Word cambia antes, actualizar también su copia.
-- [ ] Grabar el video, máximo 4 minutos.
+- Estados permitidos: `Hecho`, `En curso`, `Pendiente` y `Bloqueado` (espera algo externo; el motivo va en `Notas`).
+- Marcar `Hecho` solo si se cumple `Listo cuando`.
+- No asignar responsables ni inventar fechas: los decide el equipo.
+- Si se edita con `openpyxl`, abrir y guardar después el archivo en Excel o LibreOffice para recalcular `Resumen`.
 
-### 4. Aplicación
-- [x] Crear `notebooks/exploracion.ipynb`, con datos, gráficos y observaciones.
-- [ ] Escribir en su sección 9 las conclusiones del equipo.
-- [ ] Quitar del Word en línea la frase «También falta crear el notebook de exploración». La copia de `docs/entregables/` ya está corregida.
-- [ ] Evaluar una variante con el mes del año como variable. Diciembre subió en 14 de 15 años, 1,57 % en promedio, y el pronóstico actual prevé 0,31 %. Juzgarla solo con meses aún no publicados.
-- [ ] Probar en Windows y en un teléfono real.
-- [ ] Pedir a alguien ajeno al equipo que diga, en 30 segundos, cuánto costará la canasta y qué tan segura es la cifra.
-- [ ] Decidir un máximo para el simulador; hoy acepta cualquier monto.
-- [ ] Fijar versiones exactas de las bibliotecas antes de publicar.
-- [ ] Seguir la vulnerabilidad CVE-2026-137940 de Pillow, que llega con Streamlit. Sin corrección al 21 de diciembre; la app no recibe imágenes.
+### Documento de la Entrega 2
 
-### 5. Publicación
-- [ ] Publicar en Streamlit Community Cloud con `app.py`. Alternativa: Hugging Face Spaces con Docker.
-**Listo cuando:** el enlace abre en un teléfono sin sesión iniciada.
-
-### 6. Cada mes hasta la defensa
-- [ ] Descargar el nuevo Excel de https://admin.inec.cr/node/58073 en `data/original/`, ejecutar `entrenar.py` y las pruebas. Si cambian las variables, los métodos o la evaluación, aumentar `MODEL_VERSION`. Las pruebas citan 191 meses y el Excel de noviembre: actualizar esos valores.
-- [ ] Comparar el pronóstico anterior con el dato publicado.
-
-### 7. Entregas finales
-- [ ] Entrega 3, 15 de febrero de 2027: PDF con la solución y la simulación de costes, y video de máximo 4 minutos.
-- [ ] Entrega final, 23 de febrero de 2027: PDF consolidado y presentación.
-- [ ] Defensa, del 9 al 22 de marzo de 2027. Cada integrante debe poder explicar el código.
+El documento vigente es el Word compartido en línea del equipo. `docs/entregables/Perspectiva_Hogar_Entrega_2_revisada.docx` es una copia de su versión del 21 de diciembre de 2026, con correcciones posteriores. `Perspectiva_Hogar_Entrega_2.docx` es la versión anterior y se conserva. No publicar aquí el enlace: permite editar.
 
 ## Notas sobre `proposals/`
 
-Es material de consulta. `proposals/TAREAS.md` quedó superado por este plan: sus tareas 2 a 5 ya están en la raíz, con los nombres de archivo de esta app. Sus comandos funcionan solo desde la carpeta `proposals/`.
+Es material de consulta. `proposals/TAREAS.md` quedó superado por `docs/PLAN_IMPLEMENTACION.xlsx`: sus tareas 2 a 5 ya están en la raíz, con los nombres de archivo de esta app. Sus comandos funcionan solo desde la carpeta `proposals/`.

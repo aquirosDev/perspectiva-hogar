@@ -60,7 +60,8 @@ La publicación prevista es Streamlit Community Cloud, con `app.py` como archivo
 
 ## Documentación para el equipo
 
-- [Estado del proyecto y lo que falta, para personas e IA](AGENTS.md)
+- [Plan de implementación: todas las tareas y su estado, en Excel](docs/PLAN_IMPLEMENTACION.xlsx)
+- [Contexto y reglas del proyecto, para personas e IA](AGENTS.md)
 - [Entrega 2 revisada, en Word, con el manual de usuario en el apartado 5](docs/entregables/Perspectiva_Hogar_Entrega_2_revisada.docx)
 - [Versión anterior de la Entrega 2](docs/entregables/Perspectiva_Hogar_Entrega_2.docx)
 - [Cuaderno de exploración de los datos](notebooks/exploracion.ipynb)
