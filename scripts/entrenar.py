@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.datos import COLUMNAS, comprobar_grupos  # noqa: E402
 
+# Aumentar al cambiar las variables, los métodos o la evaluación.
+MODEL_VERSION = "2.0"
 VALIDATION_MONTHS, TEST_MONTHS = 24, 12
 ALPHAS = (0.1, 1.0, 10.0, 100.0)
 MONTHS = dict(enumerate(
@@ -149,7 +151,10 @@ def generate(cost, groups, output, models):
         "validacion_desde": validation_months[0].date().isoformat(),
         "validacion_hasta": validation_months[-1].date().isoformat(),
         "mae_validacion": validation,
+        "prueba_desde": test_months[0].date().isoformat(),
+        "prueba_hasta": test_months[-1].date().isoformat(),
         "metricas_prueba": metrics,
+        "version_modelo": MODEL_VERSION,
     }
     archive = output / "pronosticos"
     for folder in (archive, models):
@@ -170,7 +175,7 @@ def generate(cost, groups, output, models):
         x = (change_features if change else features)(cost).dropna()
         y = (cost / cost.shift(1) - 1 if change else cost).loc[x.index]
         model = fit(x, y, alphas[selected])
-    joblib.dump({"metodo": selected, "fecha_corte": results["fecha_corte"], "modelo": model},
+    joblib.dump({"version_modelo": MODEL_VERSION, "metodo": selected, "fecha_corte": results["fecha_corte"], "modelo": model},
                 models / "modelo.joblib")
     return results
 

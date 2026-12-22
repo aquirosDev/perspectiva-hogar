@@ -11,6 +11,8 @@
     "Ridge de variación": 691.132744779588,
     "Último mes": 747.6159543781532
   },
+  "prueba_desde": "2025-12-01",
+  "prueba_hasta": "2026-11-01",
   "metricas_prueba": {
     "Ridge": {
       "mae": 400.2500073281608,
@@ -24,5 +26,6 @@
       "mae": 407.6034408423645,
       "rmse": 524.2616660057495
     }
-  }
+  },
+  "version_modelo": "2.0"
 }

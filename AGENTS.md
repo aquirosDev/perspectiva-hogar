@@ -51,7 +51,7 @@ Fuera de alcance: salud, vivienda, otros países, conexiones bancarias, consejos
 | `src/simulacion.py` | Fórmula del presupuesto. |
 | `scripts/entrenar.py` | Lee el Excel, evalúa, escoge el método y escribe `data/` y `models/`. |
 | `data/pronosticos/AAAA-MM.json` | Pronóstico de cada mes, guardado antes del dato real. |
-| `tests/` | 19 pruebas de datos, modelo, presupuesto y página. |
+| `tests/` | 21 pruebas de datos, modelo, presupuesto y página. |
 
 `cba_mensual.csv` usa las columnas `mes` y `costo_crc`. Los archivos de `proposals/` usan otros nombres y no son intercambiables.
 

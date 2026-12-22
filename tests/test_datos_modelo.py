@@ -66,7 +66,7 @@ def test_regenera_los_resultados_y_conserva_el_archivo(costo, tmp_path):
     assert nuevo["metodo"] == publicado["metodo"]
     assert nuevo["pronostico_crc"] == pytest.approx(publicado["pronostico_crc"])
     assert guardado.read_text() == "original"
-    assert joblib.load(modelos / "modelo.joblib")["metodo"] == nuevo["metodo"]
+    assert joblib.load(modelos / "modelo.joblib")["version_modelo"] == nuevo["version_modelo"]
 
 
 def test_pronostico_de_noviembre(datos):

@@ -44,7 +44,10 @@ def cargar(carpeta):
         exigir(pd.Timestamp(resultado["fecha_corte"]) == corte, "La serie y el pronóstico no coinciden.")
         exigir(pd.Timestamp(resultado["mes_objetivo"]) == corte + pd.offsets.MonthBegin(),
                "El pronóstico no es del mes siguiente.")
-        exigir(evaluacion.mes.iloc[-1] == corte, "La evaluación es de otra versión.")
+        exigir(evaluacion.mes.iloc[0] == pd.Timestamp(resultado["prueba_desde"])
+               and evaluacion.mes.iloc[-1] == pd.Timestamp(resultado["prueba_hasta"]) == corte,
+               "La evaluación es de otra versión.")
+        exigir(bool(resultado["version_modelo"]), "Falta la versión del modelo.")
         exigir(resultado["metodo"] in COLUMNAS, "Método desconocido.")
         valores = [resultado["pronostico_crc"]]
         for metodo, columna in COLUMNAS.items():

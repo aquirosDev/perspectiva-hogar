@@ -35,7 +35,7 @@ def test_avisa_si_falta_un_archivo(copia, archivo):
     assert len(app.error) == 1 and not app.metric and not app.exception
 
 
-@pytest.mark.parametrize("campo", ["pronostico_crc", "metodo", "metricas_prueba", "mes_objetivo"])
+@pytest.mark.parametrize("campo", ["pronostico_crc", "metodo", "metricas_prueba", "mes_objetivo", "version_modelo", "prueba_desde"])
 def test_avisa_si_falta_un_campo(copia, campo):
     ruta = copia / "data/resultados.json"
     resultado = json.loads(ruta.read_text(encoding="utf-8"))
